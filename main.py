@@ -14,8 +14,9 @@ def main() -> None:
     assert 1 <= len(words) <= 25, len(words)
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert LINE.count(".") == 1 and LINE.endswith(".")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
     print(LINE)
     print(f"{len(words)} words, {len(LINE)} characters")
